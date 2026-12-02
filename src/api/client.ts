@@ -1,6 +1,6 @@
 import axios, { type AxiosRequestConfig } from 'axios'
 
-const BASE_URL = 'https://onrender.com'
+const BASE_URL = 'https://invoice-automation-system-v2.onrender.com'
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
