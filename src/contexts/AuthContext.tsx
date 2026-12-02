@@ -45,11 +45,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(true)
     try {
       const res = await apiLogin(data)
-      localStorage.setItem('access_token', res.tokens.access_token)
-      localStorage.setItem('refresh_token', res.tokens.refresh_token)
-      setToken(res.tokens.access_token)
+      localStorage.setItem('access_token', res.tokens?.access_token)
+      localStorage.setItem('refresh_token', res.tokens?.refresh_token)
+      setToken(res.tokens?.access_token)
       setUser(res.user)
-      toast.success(`Welcome back, ${res.user.full_name || res.user.email}!`)
+      toast.success(`Welcome back, ${res.user?.full_name || res.user?.email}!`)
     } catch (err: any) {
       const msg = err.response?.data?.detail || 'Login failed. Please check your credentials.'
       toast.error(msg)
@@ -67,9 +67,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(true)
     try {
       const res = await apiRegister(data)
-      localStorage.setItem('access_token', res.tokens.access_token)
-      localStorage.setItem('refresh_token', res.tokens.refresh_token)
-      setToken(res.tokens.access_token)
+      localStorage.setItem('access_token', res.tokens?.access_token)
+      localStorage.setItem('refresh_token', res.tokens?.refresh_token)
+      setToken(res.tokens?.access_token)
       setUser(res.user)
       toast.success('Registration successful!')
     } catch (err: any) {
