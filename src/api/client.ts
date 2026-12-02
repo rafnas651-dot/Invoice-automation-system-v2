@@ -1,6 +1,6 @@
 import axios, { type AxiosRequestConfig } from 'axios'
 
-const BASE_URL = 'http://localhost:8000'
+const BASE_URL = 'http://onrender.com'
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
